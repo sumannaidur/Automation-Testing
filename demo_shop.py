@@ -10,24 +10,24 @@ PRODUCTS = (
     {"id": "charger", "name": "USB Charger", "category": "accessories", "price": 900},
 )
 CATALOG = {p["id"]: p for p in PRODUCTS}
-HTML = """&lt;!doctype html&gt;
-&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;QA Demo Shop&lt;/title&gt;
-&lt;style&gt;body{font:16px system-ui;max-width:900px;margin:32px auto;padding:16px;color:#172b45}button,input,select{font:inherit;padding:8px}article{border:1px solid #ccd6e0;padding:12px;margin:10px 0}#error{color:#a00}button{cursor:pointer}&lt;/style&gt;
-&lt;/head&gt;&lt;body&gt;&lt;h1&gt;QA Demo Shop&lt;/h1&gt;
-&lt;p&gt;Local test fixture — no accounts, payments or real orders.&lt;/p&gt;
-&lt;form id="search-form"&gt;&lt;label for="search"&gt;Search&lt;/label&gt;&lt;input id="search"&gt;
-&lt;button type="submit"&gt;Search&lt;/button&gt;&lt;/form&gt;
-&lt;label for="category"&gt;Category&lt;/label&gt;&lt;select id="category"&gt;
-&lt;option value="all"&gt;All&lt;/option&gt;&lt;option value="phones"&gt;Phones&lt;/option&gt;
-&lt;option value="tablets"&gt;Tablets&lt;/option&gt;&lt;option value="accessories"&gt;Accessories&lt;/option&gt;&lt;/select&gt;
-&lt;label for="sort"&gt;Sort&lt;/label&gt;&lt;select id="sort"&gt;&lt;option value="default"&gt;Default&lt;/option&gt;
-&lt;option value="price_asc"&gt;Price low to high&lt;/option&gt;&lt;option value="price_desc"&gt;Price high to low&lt;/option&gt;&lt;/select&gt;
-&lt;p id="error" role="alert"&gt;&lt;/p&gt;&lt;p id="results" aria-live="polite" aria-busy="true"&gt;&lt;/p&gt;
-&lt;section id="products" aria-label="Products"&gt;&lt;/section&gt;
-&lt;h2&gt;Cart&lt;/h2&gt;&lt;p&gt;Items: &lt;span id="cart-count"&gt;0&lt;/span&gt; | Total: INR &lt;span id="cart-total"&gt;0&lt;/span&gt;&lt;/p&gt;
-&lt;section id="cart" aria-label="Cart"&gt;&lt;/section&gt;
-&lt;script&gt;
-const el = id =&gt; document.getElementById(id);
+HTML = """\x3c!doctype html\x3e
+\x3chtml lang="en"\x3e\x3chead\x3e\x3cmeta charset="utf-8"\x3e\x3ctitle\x3eQA Demo Shop\x3c/title\x3e
+\x3cstyle\x3ebody{font:16px system-ui;max-width:900px;margin:32px auto;padding:16px;color:#172b45}button,input,select{font:inherit;padding:8px}article{border:1px solid #ccd6e0;padding:12px;margin:10px 0}#error{color:#a00}button{cursor:pointer}\x3c/style\x3e
+\x3c/head\x3e\x3cbody\x3e\x3ch1\x3eQA Demo Shop\x3c/h1\x3e
+\x3cp\x3eLocal test fixture — no accounts, payments or real orders.\x3c/p\x3e
+\x3cform id="search-form"\x3e\x3clabel for="search"\x3eSearch\x3c/label\x3e\x3cinput id="search"\x3e
+\x3cbutton type="submit"\x3eSearch\x3c/button\x3e\x3c/form\x3e
+\x3clabel for="category"\x3eCategory\x3c/label\x3e\x3cselect id="category"\x3e
+\x3coption value="all"\x3eAll\x3c/option\x3e\x3coption value="phones"\x3ePhones\x3c/option\x3e
+\x3coption value="tablets"\x3eTablets\x3c/option\x3e\x3coption value="accessories"\x3eAccessories\x3c/option\x3e\x3c/select\x3e
+\x3clabel for="sort"\x3eSort\x3c/label\x3e\x3cselect id="sort"\x3e\x3coption value="default"\x3eDefault\x3c/option\x3e
+\x3coption value="price_asc"\x3ePrice low to high\x3c/option\x3e\x3coption value="price_desc"\x3ePrice high to low\x3c/option\x3e\x3c/select\x3e
+\x3cp id="error" role="alert"\x3e\x3c/p\x3e\x3cp id="results" aria-live="polite" aria-busy="true"\x3e\x3c/p\x3e
+\x3csection id="products" aria-label="Products"\x3e\x3c/section\x3e
+\x3ch2\x3eCart\x3c/h2\x3e\x3cp\x3eItems: \x3cspan id="cart-count"\x3e0\x3c/span\x3e | Total: INR \x3cspan id="cart-total"\x3e0\x3c/span\x3e\x3c/p\x3e
+\x3csection id="cart" aria-label="Cart"\x3e\x3c/section\x3e
+\x3cscript\x3e
+const el = id =\x3e document.getElementById(id);
 let cart = {}, queryVersion = 0, cartVersion = 0;
 function node(tag, text) { const n = document.createElement(tag); n.textContent = text; return n; }
 async function refreshProducts() {
@@ -48,7 +48,7 @@ async function refreshProducts() {
       card.append(node("h3", p.name));
       const price = node("p", "INR " + p.price); price.className = "product-price"; price.dataset.price = p.price;
       const button = node("button", "Add to cart"); button.dataset.add = p.id;
-      button.onclick = () =&gt; { cart[p.id] = (cart[p.id] || 0) + 1; refreshCart(); };
+      button.onclick = () =\x3e { cart[p.id] = (cart[p.id] || 0) + 1; refreshCart(); };
       card.append(price, button); el("products").append(card);
     }
     results.textContent = payload.products.length + " product(s)";
@@ -59,7 +59,7 @@ async function refreshProducts() {
 }
 async function refreshCart() {
   const version = ++cartVersion;
-  const items = Object.entries(cart).map(([id, quantity]) =&gt; ({id, quantity}));
+  const items = Object.entries(cart).map(([id, quantity]) =\x3e ({id, quantity}));
   try {
     const response = await fetch("/api/cart/quote", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items})});
     if (!response.ok) throw Error("Cart request failed");
@@ -70,16 +70,16 @@ async function refreshCart() {
     for (const item of quote.items) {
       const row = node("p", item.name + " x " + item.quantity + " ");
       const button = node("button", "Remove"); button.dataset.remove = item.id;
-      button.onclick = () =&gt; { delete cart[item.id]; refreshCart(); };
+      button.onclick = () =\x3e { delete cart[item.id]; refreshCart(); };
       row.append(button); el("cart").append(row);
     }
     el("error").textContent = "";
   } catch(e) { if (version === cartVersion) el("error").textContent = e.message; }
 }
-el("search-form").onsubmit = e =&gt; {e.preventDefault(); refreshProducts();};
+el("search-form").onsubmit = e =\x3e {e.preventDefault(); refreshProducts();};
 el("category").onchange = refreshProducts; el("sort").onchange = refreshProducts;
 refreshProducts();
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"""
+\x3c/script\x3e\x3c/body\x3e\x3c/html\x3e"""
 
 
 class ShopHandler(BaseHTTPRequestHandler):
@@ -123,7 +123,7 @@ class ShopHandler(BaseHTTPRequestHandler):
             return self.respond(404, {"error": "not found"})
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if not 0 &lt; size &lt;= 4096:
+            if size not in range(1, 4097):
                 return self.respond(400, {"error": "invalid request length"})
             payload = json.loads(self.rfile.read(size))
         except (ValueError, UnicodeError):
@@ -135,7 +135,7 @@ class ShopHandler(BaseHTTPRequestHandler):
             if not isinstance(item, dict) or not isinstance(item.get("id"), str):
                 return self.respond(400, {"error": "invalid item"})
             product_id, qty = item["id"], item.get("quantity")
-            if type(qty) is not int or not 1 &lt;= qty &lt;= 10 or product_id in seen:
+            if type(qty) is not int or qty not in range(1, 11) or product_id in seen:
                 return self.respond(400, {"error": "invalid quantity or duplicate product"})
             product = CATALOG.get(product_id)
             if product is None:
