@@ -1,6 +1,36 @@
-
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
 *.log
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Local configuration
+config/local.json
+
+# Logs
+logs/
+*.log
+
+# Test reports
+htmlcov/
+.coverage
+.coverage.*
+reports/
+test-results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
