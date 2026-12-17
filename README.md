@@ -1,58 +1,60 @@
-# Selenium Automation Testing for Reliance Digital Website
+# QA Automation Portfolio — Selenium, PyTest and REST APIs
 
-## Description
+A reproducible software-testing portfolio with independent UI and API tests against a deterministic local e-commerce fixture. The original Reliance Digital live workflow is preserved as historical work; the default suite does not contact the third-party site, use credentials or place orders.
 
-This project is an automated testing suite developed using Selenium and PyTest for the Reliance Digital website. The test suite is designed to verify the functionality and user experience of the site, ensuring that key features work as expected. The tests simulate user interactions such as navigating the website, logging in, searching for products, managing the shopping cart, applying filters, and more.
+## What the portfolio demonstrates
 
-## Prerequisites
-- **Reliance Digital Account**: Before running the automation tests, ensure that you have created an account on the Reliance Digital website. This is required for testing login functionality, managing the wishlist, adding addresses, and other account-related features.
+- Selenium WebDriver, Page Object Model, explicit waits and independent browser fixtures
+- PyTest fixtures, parametrization, boundary and negative scenarios
+- REST API testing: HTTP status, JSON contract, business rules and malformed input
+- GitHub Actions, JUnit XML and self-contained HTML test evidence
+- Source-based defect reports and clear test scope
 
-## Features
-- **Automated Navigation**: Tests for loading the home page and verifying the title.
-- **Login Automation**: Tests for the login functionality, including OTP verification.
-- **Location-Based Testing**: Automated selection of delivery pin codes and verification of serviceability.
-- **Search Functionality**: Tests for searching products and verifying search results.
-- **Cart Management**: Tests for adding and removing products from the shopping cart.
-- **Wishlist Management**: Tests for adding and removing products from the wishlist.
-- **Filter Application**: Automated tests for applying and clearing filters like price, brand, and battery capacity.
-- **Sorting Functionality**: Tests for sorting products by price (high to low).
-- **Address Management**: Automated tests for adding and deleting addresses.
-- **Account Management**: Tests for accessing and verifying account details like credits and wishlist.
-- **Logout and Error Handling**: Tests for logging out and handling invalid login attempts.
+## Run locally
 
-## Technologies Used
-- **Python**: Programming language used for scripting.
-- **Selenium WebDriver**: For automating web browser interactions.
-- **PyTest**: For organizing and running test cases.
-- **Logging**: To capture and record the execution process and any errors encountered.
-- **JSON**: For configuration management, storing URLs, user credentials, and other necessary data.
+Requirements: Python 3.11, Google Chrome and internet access for dependency installation and Selenium Manager's initial driver resolution (or provide a compatible driver locally).
 
-## Project Structure
-- **project_root/**
-- **│**
-- **├── config/**
-- **│   └── config.json          # Configuration file with URLs, credentials, and other settings**
-- **│**
-- **├── logs/**
-- **│   └── test.log             # Log file generated during test execution**
-- **│**
-- **├── tests/**
-- **│   └── test_script.py       # The main test script using Selenium and PyTest**
-- **│**
-- **├── requirements.txt         # Dependencies required for the project**
-- **│**
-- **└── README.md                # Documentation for the project**
+Clone and enter the repository:
 
-## How to Use:
-1. Clone the Repository:
     git clone https://github.com/sumannaidur/Automation-Testing.git
-2. Navigate to the Project Directory:
-    cd project_root
-3. Install Dependencies:
-    pip install -r requirements.txt
-4. Update the Configuration:
-    Modify the config/config.json file with your details (mobile number).
-5. Run the Tests:
-    pytest tests/test_script.py
-6. View Logs:
-    Check the logs/test.log file for detailed logs of the test execution.
+    cd Automation-Testing
+    python -m venv .venv
+
+Activate the virtual environment (Windows PowerShell: .\.venv\Scripts\Activate.ps1; Linux/macOS: source .venv/bin/activate), then:
+
+    python -m pip install -r requirements.txt
+    python -m pytest -m "api or ui"
+
+API tests only (no Chrome needed):
+
+    python -m pytest -m api
+
+Browser tests only:
+
+    python -m pytest -m ui
+
+For an HTML and JUnit report:
+
+    python -c "from pathlib import Path; Path('reports').mkdir(exist_ok=True)"
+    python -m pytest -m "api or ui" --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml
+
+Optional environment variables: QA_CHROME_BINARY and QA_CHROMEDRIVER can point to an installed browser and matching driver. The test HTTP server binds to 127.0.0.1 on an available port and stops automatically. To explore the fixture manually, run python demo_shop.py and visit http://127.0.0.1:8000.
+
+## Layout
+
+- demo_shop.py — local application and HTTP API fixture
+- pages/shop_page.py — Page Object Model
+- tests/conftest.py — local server and browser setup/teardown
+- tests/test_shop_ui.py — independent UI scenarios
+- tests/test_shop_api.py — HTTP contract and negative/boundary tests
+- tests/test_script.py — historical live workflow, disabled by default
+- docs/test-evidence.md — test coverage and source-based defect reports
+- .github/workflows/qa.yml — CI workflow and downloadable reports
+
+## CI evidence
+
+Open the repository's Actions tab and select the QA portfolio tests workflow. The job runs only the local suite and publishes the qa-test-reports artifact. Read the actual run status and reports; a README is not proof that a test passed.
+
+## Historical live project
+
+The original Selenium workflow explored login, search, delivery location, cart, wishlist, filters, sorting and account operations on Reliance Digital. It is not part of the reproducible CI suite. It was not revalidated against the live service after security remediation. Never execute it without explicit authorization and a dedicated test account; see SECURITY.md. No OTP or personal data is required by the local suite.
