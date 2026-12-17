@@ -1,6 +1,8 @@
 """HTTP contract, validation and boundary tests using Python's standard library."""
 import json
+from operator import gt
 from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import pytest
@@ -26,7 +28,7 @@ def test_catalog_contract(base_url):
     products = body["products"]
     assert len(products) == 4
     assert len({p["id"] for p in products}) == 4
-    assert all(set(p) == {"id", "name", "category", "price"} and type(p["price"]) is int and p["price"] &gt; 0 for p in products)
+    assert all(set(p) == {"id", "name", "category", "price"} and type(p["price"]) is int and gt(p["price"], 0) for p in products)
 
 
 def test_search_and_empty_results(base_url):
@@ -38,7 +40,7 @@ def test_search_and_empty_results(base_url):
 
 @pytest.mark.parametrize("order,expected", [("price_asc", [500, 900]), ("price_desc", [900, 500])])
 def test_category_and_sort(base_url, order, expected):
-    status, body = request(base_url, "/api/products?category=accessories&amp;sort=" + order)
+    status, body = request(base_url, "/api/products?" + urlencode({"category": "accessories", "sort": order}))
     assert status == 200
     assert [p["price"] for p in body["products"]] == expected
 
