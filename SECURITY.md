@@ -1,73 +1,9 @@
-# Security Policy
+# Security and test scope
 
-## Overview
+The default QA suite runs only against a loopback (127.0.0.1) demo application and requires no accounts, cookies, API keys or personal data.
 
-This repository contains automated testing scripts for Reliance Digital website.
-Security remediation (G02) has been applied to remove personal data from source code.
+The historical live Selenium workflow is retained for reference. It is disabled unless QA_RUN_LIVE=1 and all required environment variables are present. It changes account state and has not been revalidated against the production website. Do not run it without explicit authorization and a disposable test account. Never use an existing customer account, real address or stored OTP.
 
-## Live Testing (Opt-In)
+The historical script reads QA_MOBILE_NUMBER, QA_PIN_CODE, QA_ADDRESS_FIRST_NAME, QA_ADDRESS_LAST_NAME, QA_ADDRESS_LINE1, QA_ADDRESS_LINE2 and QA_ADDRESS_LANDMARK from process environment variables. It does not automatically load a .env file. Enter the OTP manually only if authorized. Use a unique synthetic test address and inspect selectors before any live execution.
 
-Live testing against the production website is **disabled by default**. To enable it, set the following environment variables:
-
-```
-QA_RUN_LIVE=1
-QA_MOBILE_NUMBER=your_test_account_mobile
-QA_PIN_CODE=your_test_account_pin
-QA_ADDRESS_LINE1=your_test_address
-QA_ADDRESS_CITY=your_test_city
-QA_ADDRESS_STATE=your_test_state
-QA_ADDRESS_COUNTRY=your_test_country
-QA_ADDRESS_ZIPCODE=your_test_zipcode
-```
-
-**Never use real personal data in test scripts.** Use a dedicated test account.
-
-## Configuration
-
-The `config/config.json` file has been sanitized:
-- OTP field removed
-- MOBILE_NUMBER and PIN_CODE blanked
-- Personal data must be provided via environment variables, not committed to the repository
-
-## Environment Variables
-
-Create a `.env` file (gitignored) with the following variables:
-
-| Variable | Description |
-|----------|-------------|
-| QA_RUN_LIVE | Set to 1 to enable live testing |
-| QA_MOBILE_NUMBER | Test account mobile number |
-| QA_PIN_CODE | Test account PIN |
-| QA_ADDRESS_LINE1 | Test address line 1 |
-| QA_ADDRESS_CITY | Test address city |
-| QA_ADDRESS_STATE | Test address state |
-| QA_ADDRESS_COUNTRY | Test address country |
-| QA_ADDRESS_ZIPCODE | Test address zip code |
-
-## Limitations
-
-The legacy test suite (`tests/test_script.py`) contains hardcoded test logic that
-requires a live browser session. The address deletion flow has been scoped to only
-delete addresses matching a unique test card identifier, never the first arbitrary
-address in the list.
-
-If the address flow cannot be safely modified, the legacy live suite should be
-explicitly skipped by not setting QA_RUN_LIVE=1.
-
-## History Warning
-
-**Git history has NOT been purged.** Previous commits may still contain personal
-data (phone numbers, addresses, PIN codes). If this repository is made public or
-shared, consider:
-1. Using `git filter-branch` or `BFG Repo Cleaner` to remove sensitive data from history
-2. Creating a fresh repository without the sensitive history
-3. Reviewing all commits before sharing
-
-## Files Ignored
-
-The `.gitignore` file excludes:
-- `.env` files
-- `logs/` directory
-- `*.log` files
-- `config/local.json`
-- Test reports and artifacts
+Current configuration was sanitized and ignore rules cover local configs, secrets, logs and reports. Prior Git commits may still contain personal information. Removal from the current branch is not a history purge. Coordinate historical remediation and credential rotation with affected parties and GitHub Support. Do not commit replacement credentials or personal information.
